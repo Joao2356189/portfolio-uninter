@@ -1,0 +1,258 @@
+/* =========================================
+   DEFINIÇÃO DE VARIÁVEIS E RESET GLOBAL
+   ========================================= */
+
+/* O :root guarda as "variáveis" do nosso CSS. 
+   Isso facilita muito: se eu quiser mudar a cor principal do site, 
+   mudo apenas aqui e ele atualiza no site inteiro automaticamente. */
+:root {
+    --text-color: #1d1d1f;
+    --text-secondary: #424245;
+    --accent-color: #0071e3; /* Azul principal usado em botões e destaques */
+    --accent-hover: #005cbf; /* Azul mais escuro para quando o mouse passa por cima */
+    --card-bg: rgba(255, 255, 255, 0.55); /* Fundo branco com transparência */
+    --glass-border: rgba(255, 255, 255, 0.8);
+}
+
+/* O asterisco (*) aplica regras para TODOS os elementos da página. 
+   Aqui estamos "zerando" os espaços padrão do navegador para termos controle total. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que as bordas não aumentem o tamanho total das caixas */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* Fontes modernas */
+    scroll-behavior: smooth; /* Cria aquele efeito de rolagem suave quando clicamos no menu */
+}
+
+/* Configurações gerais do corpo da página */
+body {
+    background-color: #f1f3f5;
+    /* Fundo com um leve gradiente para dar um ar mais moderno e menos "chapado" */
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(71, 85, 105, 0.15) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(30, 41, 59, 0.1) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(71, 85, 105, 0.15) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(30, 41, 59, 0.1) 0px, transparent 50%);
+    background-attachment: fixed; /* O fundo fica parado enquanto a página rola */
+    color: var(--text-color);
+    line-height: 1.6; /* Espaçamento entre as linhas para facilitar a leitura */
+    padding-top: 80px; /* Dá um espaço no topo para o menu não cobrir o conteúdo */
+}
+
+/* =========================================
+   CABEÇALHO E NAVEGAÇÃO (MENU)
+   ========================================= */
+
+/* Estilo da barra do topo */
+header {
+    position: fixed; /* Deixa o menu grudado no topo da tela o tempo todo */
+    top: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.9); 
+    backdrop-filter: saturate(180%) blur(20px); /* Cria o efeito de "vidro fosco" (glassmorphism) */
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000; /* Garante que o menu fique por cima de todos os outros itens da página */
+}
+
+/* Organiza os links do menu lado a lado usando Flexbox */
+nav ul {
+    display: flex;
+    justify-content: center; /* Centraliza os links */
+    list-style: none; /* Tira aquelas bolinhas padrão de listas */
+    padding: 18px 0;
+}
+
+/* Espaçamento entre cada link do menu */
+nav ul li {
+    margin: 0 20px;
+}
+
+/* Estilo do texto dos links do menu */
+nav ul li a {
+    text-decoration: none; /* Tira o sublinhado padrão dos links */
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease; /* Faz as animações de cor e movimento serem suaves */
+}
+
+/* O ':hover' define o que acontece quando o usuário passa o mouse por cima do link */
+nav ul li a:hover {
+    color: #38bdf8; /* Muda para um azul claro */
+    transform: translateY(-1px); /* Dá uma leve "subidinha" no texto */
+}
+
+/* =========================================
+   ESTRUTURA PRINCIPAL E TIPOGRAFIA (TEXTOS)
+   ========================================= */
+
+/* Define a largura máxima do site para o texto não ficar muito esticado em telas grandes */
+main {
+    max-width: 800px;
+    margin: 0 auto; /* Centraliza o bloco na tela */
+    padding: 0 20px;
+}
+
+/* Estilo de cada bloco da página (Sobre mim, Projetos, etc.) */
+section {
+    padding-top: 100px;
+    padding-bottom: 60px;
+    min-height: 100vh; /* Garante que cada seção ocupe pelo menos a altura inteira da tela (100% da Viewport Height) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Configurações de títulos (h1, h2, h3) e parágrafos (p) */
+h1, h2, h3 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    border-bottom: 3px solid var(--accent-color); /* Cria uma linhazinha azul embaixo do título */
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+}
+
+/* =========================================
+   CARDS DE CONTEÚDO (CAIXINHAS DOS PROJETOS E CURSOS)
+   ========================================= */
+
+/* Cria o visual de "cartão" com fundo translúcido e sombra */
+.card {
+    background: var(--card-bg);
+    backdrop-filter: saturate(200%) blur(16px); /* Efeito de vidro */
+    -webkit-backdrop-filter: saturate(200%) blur(16px);
+    border-radius: 20px; /* Deixa as bordas arredondadas */
+    padding: 25px;
+    box-shadow: 0 8px 32px rgba(0, 113, 227, 0.08); /* Sombra suave em volta */
+    border: 1px solid var(--glass-border);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efeito quando passa o mouse no card: ele levanta um pouco e a sombra aumenta */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 113, 227, 0.15);
+}
+
+/* Usa CSS Grid para colocar os cartões de projetos lado a lado */
+.projetos-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Cria 2 colunas de tamanhos iguais */
+    gap: 20px; /* Espaço entre as colunas */
+}
+
+/* =========================================
+   FORMULÁRIO DE CONTATO
+   ========================================= */
+
+/* A caixa geral do formulário segue o mesmo estilo dos cards (vidro translúcido) */
+form {
+    background: var(--card-bg);
+    backdrop-filter: saturate(200%) blur(16px);
+    -webkit-backdrop-filter: saturate(200%) blur(16px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 113, 227, 0.08);
+    border: 1px solid var(--glass-border);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+/* Estilo dos campos onde o usuário vai digitar (inputs e textarea) */
+input, textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    font-size: 1rem;
+    outline: none; /* Tira aquela borda preta feia padrão do navegador */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* O ':focus' define o visual do campo EXATAMENTE quando o usuário clica nele para digitar */
+input:focus, textarea:focus {
+    border-color: var(--accent-color); /* A borda fica azul */
+    background: rgba(255, 255, 255, 0.9); /* O fundo fica mais branco para destacar */
+    box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.2);
+}
+
+/* Estilo do botão de enviar */
+button {
+    background: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer; /* Transforma a setinha do mouse em uma mãozinha */
+    transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+    width: 100%; /* Botão ocupa toda a largura disponível */
+    box-shadow: 0 4px 15px rgba(0, 113, 227, 0.3);
+}
+
+/* Efeito ao passar o mouse no botão */
+button:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 6px 20px rgba(0, 92, 191, 0.4);
+}
+
+/* Efeito ao CLICAR no botão (ele dá uma leve "afundada") */
+button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   RESPONSIVIDADE (ADAPTAÇÃO PARA CELULARES)
+   ========================================= */
+
+/* Tudo dentro deste bloco só será ativado em telas menores que 650px (celulares) */
+@media (max-width: 650px) {
+    /* Muda a grade de projetos de 2 colunas para 1 coluna só (empilhando os cards) */
+    .projetos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Reorganiza o menu do topo para caber na tela pequena */
+    nav ul {
+        flex-wrap: wrap; /* Permite que os links "quebrem" de linha se faltar espaço */
+        padding: 10px 0;
+    }
+    nav ul li {
+        margin: 5px 10px; /* Diminui a margem entre os links */
+    }
+}

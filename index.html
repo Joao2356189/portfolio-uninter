@@ -1,0 +1,157 @@
+<!-- Define que este arquivo é um documento HTML5 -->
+<!DOCTYPE html>
+<!-- Tag principal que engloba toda a página e define o idioma como Português do Brasil -->
+<html lang="pt-BR">
+<head>
+    <!-- Configuração para aceitar acentuação e caracteres especiais corretamente -->
+    <meta charset="UTF-8">
+    <!-- Configura a página para ser responsiva (se adaptar a telas de celulares e computadores) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título que vai aparecer na aba do navegador -->
+    <title>Portfólio | João Gustavo</title>
+    <!-- Faz a ligação com o arquivo CSS que vai dar o estilo e as cores da página -->
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <!-- Cabeçalho visível da página -->
+    <header>
+        <!-- Menu de navegação -->
+        <nav>
+            <!-- Lista com os links do menu -->
+            <ul>
+                <!-- Cada link leva para uma seção específica da mesma página -->
+                <li><a href="#sobre">Sobre mim</a></li>
+                <li><a href="#formacao">Formação</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Área onde fica o conteúdo principal do site -->
+    <main>
+
+        <!-- Seção de introdução (Sobre Mim) -->
+        <section id="sobre">
+            <!-- Título principal da página -->
+            <h1>JOÃO GUSTAVO L. DA COSTA</h1>
+            <!-- Subtítulo -->
+            <h2>Desenvolvedor Web</h2>
+            
+            <!-- Parágrafos de texto. A tag <strong> é usada para destacar termos em negrito -->
+            <p>Sou um desenvolvedor web apaixonado por transformar ideias complexas em <strong>interfaces intuitivas e funcionais</strong>. Minha jornada na tecnologia é movida pela constante busca em criar <strong>experiências digitais</strong> que realmente impactem a vida dos usuários e otimizem os processos do dia a dia.</p>
+            
+            <p>Com foco principal no <strong>desenvolvimento de aplicações modernas</strong>, busco sempre unir um design limpo e responsivo a uma <strong>arquitetura de código sólida e escalável</strong>. Tenho grande interesse por explorar tanto as nuances visuais e de interação do <strong>Front-end</strong>, garantindo a melhor usabilidade e acessibilidade, quanto as lógicas estruturais do <strong>Back-end</strong>, construindo sistemas robustos, rápidos e seguros.</p>
+            
+            <p>Acredito fortemente que a tecnologia é a melhor ferramenta para resolver problemas reais e gerar valor aos negócios. Por isso, mantenho-me em <strong>constante aprendizado</strong>, acompanhando de perto as novas tendências do mercado, frameworks emergentes e as melhores <strong>práticas de engenharia de software</strong>, como clean code e metodologias ágeis.</p>
+
+            <p>Sou movido por desafios, valorizo muito a troca de conhecimentos e o trabalho em equipe. Estou sempre pronto para colaborar em <strong>projetos inovadores</strong> que exijam criatividade, pensamento crítico e muita dedicação para entregar <strong>resultados de excelência</strong>.</p>
+        </section>
+
+        <!-- Seção sobre a formação acadêmica e cursos -->
+        <section id="formacao">
+            <h2>Formação & Expertises</h2>
+            
+            <!-- Bloco (div) criado para organizar os cursos lado a lado no layout -->
+            <div class="projetos-grid">
+                
+                <!-- Cada "card" agrupa as informações de um curso específico -->
+                <div class="card">
+                    <h3>Ciências da Computação</h3>
+                    <p><strong>UNINTER - Centro Universitário Internacional (Em andamento)</strong></p>
+                    <p>Foco em Engenharia de Requisitos, arquitetura de sistemas e algoritmos de alta complexidade. Especializado na aplicação de métodos numéricos, como Gauss-Seidel e a Regra de Simpson, para a construção de motores de cálculo precisos.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Técnico em Informática</h3>
+                    <p><strong>IF Sul de Minas - Campus Muzambinho</strong></p>
+                    <p>Base sólida em infraestrutura, redes e lógica de programação. O entendimento profundo do "baixo nível" e do hardware permite o desenvolvimento de softwares otimizados que extraem a performance máxima da máquina.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Curso Full Stack (B7Web)</h3>
+                    <p><strong>Especialista: Bonieky Lacerda</strong></p>
+                    <p>Formação profissional intensiva com foco absoluto nas demandas reais do mercado. Domínio completo do ecossistema <strong>PHP e JavaScript</strong>, aplicando padrões de arquitetura <strong>MVC</strong> e princípios de <strong>Clean Code</strong>.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Stack Tecnológico & Idiomas</h3>
+                    <p><strong>Web:</strong> Domínio em PHP, JavaScript Vanilla, HTML5 e CSS3 moderno.</p>
+                    <p><strong>Desktop:</strong> Experiência no desenvolvimento de aplicações nativas utilizando a linguagem Rust aliada ao framework Tauri para altíssima performance.</p>
+                    <p><strong>Idiomas:</strong> Inglês Técnico avançado (foco em documentações).</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção para mostrar os projetos já desenvolvidos -->
+        <section id="portfolio">
+            <h2>Projetos</h2>
+            
+            <!-- Mesmo esquema de grid usado na seção de formação para organizar os itens -->
+            <div class="projetos-grid">
+                
+                <div class="card">
+                    <h3>J2System - ERP & Gestão</h3>
+                    <p><strong>Stack:</strong> PHP, JavaScript, MySQL.</p>
+                    <p>Plataforma robusta de gestão empresarial com soluções personalizadas para comércio e operações de alimentação. O sistema oferece controle de estoque, PDV integrado, gestão de pedidos, delivery e relatórios gerenciais, com foco em automação e eficiência operacional.</p>
+                    <br>
+                    <!-- Link externo (target="_blank" faz abrir em uma nova aba do navegador) -->
+                    <a href="https://www.j2system.com.br" target="_blank" style="color: var(--accent-color); font-weight: 600; text-decoration: none;">Visitar Site Oficial ➔</a>
+                </div>
+
+                <div class="card">
+                    <h3>Gestão de Frotas</h3>
+                    <p><strong>Stack:</strong> Rust, Tauri, SQLite.</p>
+                    <p>Software desktop desenvolvido sob medida para a <strong>Prefeitura Municipal de Areado</strong>. Focado na gestão logística de veículos oficiais, controla manutenções, quilometragens e consumos, garantindo segurança de dados local.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Calculadora LMC Digital</h3>
+                    <p><strong>Stack:</strong> Rust, Tauri (Desktop).</p>
+                    <p>Ferramenta especializada para postos de combustíveis, automatizando o preenchimento do <strong>LMC (Livro de Movimentação de Combustíveis)</strong>. Realiza o cálculo de perdas e sobras térmicas com precisão matemática absoluta.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Controle Financeiro Desktop</h3>
+                    <p><strong>Stack:</strong> Rust, Tauri (Desktop).</p>
+                    <p>Ferramenta de alta performance para gestão de finanças. Oferece uma experiência desktop nativa com processamento ultraveloz e interface de altíssima fidelidade (Pixel Perfect).</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Seção com o formulário para o usuário enviar uma mensagem -->
+        <section id="contato">
+            <h2>Vamos conversar?</h2>
+            <p>Estou à disposição para discutir arquitetura de software, desenvolvimento de interfaces nativas ou trocar ideias sobre o mercado de tecnologia. Preencha o formulário abaixo:</p>
+            
+            <!-- Início do formulário de contato -->
+            <form id="form-contato">
+                <!-- Bloco para o campo de Nome -->
+                <div class="input-group">
+                    <label for="nome">Nome Completo:</label>
+                    <input type="text" id="nome" name="nome" placeholder="Como prefere ser chamado?" required>
+                </div>
+                <!-- Bloco para o campo de E-mail -->
+                <div class="input-group">
+                    <label for="email">E-mail para Retorno:</label>
+                    <input type="email" id="email" name="email" placeholder="seu.email@dominio.com" required>
+                </div>
+                <!-- Bloco para a área da Mensagem (caixa de texto maior) -->
+                <div class="input-group">
+                    <label for="mensagem">Como posso ajudar?</label>
+                    <textarea id="mensagem" name="mensagem" rows="5" placeholder="Descreva sua proposta, dúvida ou feedback..." required></textarea>
+                </div>
+                <!-- Botão de envio do formulário -->
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Faz a ligação com o arquivo JavaScript para fazer o site funcionar (ex: validar o formulário) -->
+    <!-- Ele fica no final para não atrasar o carregamento visual da página -->
+    <script src="script.js"></script>
+</body>
+</html>
